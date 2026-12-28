@@ -301,7 +301,7 @@ ob_end_clean();
     </p>
 
     <div class="actions">
-      <button class="btnIngresar" id="ingresar" type="button" disabled>Ingresar</button>
+      <button class="btnIngresar" id="ingresar" type="submit" disabled>Ingresar</button>
       <button class="btnFinger" id="finger" type="button" aria-label="Ingresar con huella" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="#5ee0e4" stroke-width="1.5" stroke-linecap="round">
           <path d="M5.4 10.4a6.6 6.6 0 0 1 13.2 0v2.9"/>
