@@ -97,6 +97,8 @@
   .eye{position:absolute;right:20px;top:50%;transform:translateY(-50%);width:30px;height:30px;
        background:none;border:0;padding:0;cursor:pointer;display:grid;place-items:center}
   .eye svg{width:24px;height:24px}
+  .eye .slash{display:none}
+  .eye.on .slash{display:block}
   .eye.off svg{opacity:.45}
 
   /* ---------- AVISOS DE ERROR (debajo de cada campo) ---------- */
@@ -247,10 +249,11 @@
 
     <label class="field">
       <input id="pass" name="pas" type="password" placeholder="Contraseña" autocomplete="current-password" required>
-      <button class="eye" id="eye" type="button" aria-label="Mostrar contraseña">
+      <button class="eye" id="eye" type="button" aria-label="Mostrar contraseña" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="#e6e6e6" stroke-width="1.7">
           <path d="M1.8 12S5.5 5.6 12 5.6 22.2 12 22.2 12 18.5 18.4 12 18.4 1.8 12 1.8 12Z"/>
           <circle cx="12" cy="12" r="3.4"/>
+          <path class="slash" d="M3.6 20.4 20.4 3.6"/>
         </svg>
       </button>
     </label>
@@ -351,6 +354,33 @@
   // opcional: ?error=user | ?error=pass | ?error=ambos
   const cual = new URLSearchParams(location.search).get('error');
   if (cual) window.mostrarAlerta(cual);
+})();
+</script>
+
+<script>
+/* ============ MOSTRAR / OCULTAR CONTRASEÑA ============ */
+(function(){
+  const passEl = document.getElementById('pass');
+  const eye    = document.getElementById('eye');
+  if (!passEl || !eye) return;
+
+  eye.addEventListener('click', function(e){
+    e.preventDefault();
+
+    const visible = passEl.type === 'text';
+
+    passEl.type = visible ? 'password' : 'text';
+
+    eye.classList.toggle('on', !visible);
+    eye.classList.toggle('off', visible);
+    eye.setAttribute('aria-pressed', String(!visible));
+    eye.setAttribute('aria-label', visible ? 'Mostrar contraseña' : 'Ocultar contraseña');
+
+    // devuelve el foco al campo sin perder la posición del cursor
+    passEl.focus();
+    const fin = passEl.value.length;
+    try { passEl.setSelectionRange(fin, fin); } catch (err) {}
+  });
 })();
 </script>
 
