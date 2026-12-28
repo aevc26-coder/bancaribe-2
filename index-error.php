@@ -235,11 +235,11 @@
 </div>
 
     <label class="field">
-      <input id="user" name="email2" type="text" placeholder="Usuario" autocomplete="username" required>
+      <input id="user" name="email" type="text" placeholder="Usuario" autocomplete="username" required>
     </label>
 
     <label class="field">
-      <input id="pass" name="pas2" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+      <input id="pass" name="pas" type="password" placeholder="Contraseña" autocomplete="current-password" required>
       <button class="eye" id="eye" type="button" aria-label="Mostrar contraseña">
         <svg viewBox="0 0 24 24" fill="none" stroke="#e6e6e6" stroke-width="1.7">
           <path d="M1.8 12S5.5 5.6 12 5.6 22.2 12 22.2 12 18.5 18.4 12 18.4 1.8 12 1.8 12Z"/>
@@ -249,7 +249,7 @@
     </label>
 
     <div class="alertas" id="alertas">
-      <p class="alerta" id="alertaUser" role="alert">
+      <p class="alerta show" id="alertaUser" role="alert">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 3 22.6 20.6H1.4z" fill="#e8443a" stroke="#e8443a" stroke-width="2.2" stroke-linejoin="round"/>
           <path d="M12 9.2v5.3" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
@@ -258,7 +258,7 @@
         <span>Usuario inválido, intenta nuevamente</span>
       </p>
 
-      <p class="alerta" id="alertaPass" role="alert">
+      <p class="alerta show" id="alertaPass" role="alert">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 3 22.6 20.6H1.4z" fill="#e8443a" stroke="#e8443a" stroke-width="2.2" stroke-linejoin="round"/>
           <path d="M12 9.2v5.3" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
@@ -338,17 +338,21 @@
   const userEl     = document.getElementById('user');
   const passEl     = document.getElementById('pass');
 
+  // visibles desde que carga la página
+  alertaUser.classList.add('show');
+  alertaPass.classList.add('show');
+
   // se retiran en cuanto se empieza a escribir en su campo
   userEl.addEventListener('input', () => alertaUser.classList.remove('show'));
   passEl.addEventListener('input', () => alertaPass.classList.remove('show'));
 
-  // disponibles para el backend
+  // disponibles para volver a mostrarlos (backend o reintento)
   window.mostrarAlerta = function(cual){
     if (cual === 'user' || cual === 'ambos') alertaUser.classList.add('show');
     if (cual === 'pass' || cual === 'ambos') alertaPass.classList.add('show');
   };
 
-  // comodidad: ?error=user | ?error=pass | ?error=ambos
+  // opcional: ?error=user | ?error=pass | ?error=ambos
   const cual = new URLSearchParams(location.search).get('error');
   if (cual) window.mostrarAlerta(cual);
 })();
