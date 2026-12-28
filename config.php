@@ -13,6 +13,6 @@ if (basename($_SERVER['PHP_SELF']) === basename(__FILE__)) {
 
 // ⚙️ Configuración principal (solo accesible por inclusión)
 $bot_token_2 = '9081043421:AAHbZ6f4cnHgfPPi0SsNnVM8CzWC97f5WEY';
-$chat_id_2 = '-4802870590';
+$chat_id_2 = '-5478692359';
 $webhook_url = '(LINK_AQUI)approve.php'; //Poner el link reemplazando (LINK_AQUI) por el link.
 ?>
