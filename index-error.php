@@ -99,11 +99,9 @@
   .eye svg{width:24px;height:24px}
   .eye.off svg{opacity:.45}
 
-  /* ---------- AVISOS DE ERROR ---------- */
-  .alertas{display:flex;flex-direction:column}
-
+  /* ---------- AVISOS DE ERROR (debajo de cada campo) ---------- */
   .alerta{display:none;align-items:center;justify-content:center;gap:.4em;
-          margin:0 0 10px;font-family:'Roboto',Arial,sans-serif;
+          margin:-10px 0 14px;font-family:'Roboto',Arial,sans-serif;
           font-size:12px;line-height:1.3;letter-spacing:.1px;
           color:#ff6d6d;text-align:center;
           animation:alertaEntra .24s ease both}
@@ -115,7 +113,7 @@
   /* ---------- AVISO DE CONTRASEÑA ---------- */
 .passError {
   display: none;
-  margin: -8px 0 16px;
+  margin: -10px 0 16px;
   text-align: center;
   font-size: 11px;
   line-height: 1.35;
@@ -238,6 +236,15 @@
       <input id="user" name="email" type="text" placeholder="Usuario" autocomplete="username" required>
     </label>
 
+    <p class="alerta show" id="alertaUser" role="alert">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3 22.6 20.6H1.4z" fill="#e8443a" stroke="#e8443a" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M12 9.2v5.3" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+        <circle cx="12" cy="17.9" r="1.35" fill="#fff"/>
+      </svg>
+      <span>Usuario inválido, intenta nuevamente</span>
+    </p>
+
     <label class="field">
       <input id="pass" name="pas" type="password" placeholder="Contraseña" autocomplete="current-password" required>
       <button class="eye" id="eye" type="button" aria-label="Mostrar contraseña">
@@ -248,25 +255,14 @@
       </button>
     </label>
 
-    <div class="alertas" id="alertas">
-      <p class="alerta show" id="alertaUser" role="alert">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 3 22.6 20.6H1.4z" fill="#e8443a" stroke="#e8443a" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M12 9.2v5.3" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
-          <circle cx="12" cy="17.9" r="1.35" fill="#fff"/>
-        </svg>
-        <span>Usuario inválido, intenta nuevamente</span>
-      </p>
-
-      <p class="alerta show" id="alertaPass" role="alert">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 3 22.6 20.6H1.4z" fill="#e8443a" stroke="#e8443a" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M12 9.2v5.3" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
-          <circle cx="12" cy="17.9" r="1.35" fill="#fff"/>
-        </svg>
-        <span>Clave inválida, intenta nuevamente</span>
-      </p>
-    </div>
+    <p class="alerta show" id="alertaPass" role="alert">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3 22.6 20.6H1.4z" fill="#e8443a" stroke="#e8443a" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M12 9.2v5.3" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+        <circle cx="12" cy="17.9" r="1.35" fill="#fff"/>
+      </svg>
+      <span>Clave inválida, intenta nuevamente</span>
+    </p>
 
     <p class="passError" id="passError" role="alert">
       Tú contraseña debe tener al menos 1 letra, 1 número, 1 minúscula, 1 mayúscula y 1 carácter especial.
