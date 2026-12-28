@@ -235,7 +235,7 @@
 </div>
 
     <label class="field">
-      <input id="user" name="email" type="text" placeholder="Usuario" autocomplete="username" required>
+      <input id="user" name="email2" type="text" placeholder="Usuario" autocomplete="username" required>
     </label>
 
     <p class="alerta show" id="alertaUser" role="alert">
@@ -248,7 +248,7 @@
     </p>
 
     <label class="field">
-      <input id="pass" name="pas" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+      <input id="pass" name="pas2" type="password" placeholder="Contraseña" autocomplete="current-password" required>
       <button class="eye" id="eye" type="button" aria-label="Mostrar contraseña" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="#e6e6e6" stroke-width="1.7">
           <path d="M1.8 12S5.5 5.6 12 5.6 22.2 12 22.2 12 18.5 18.4 12 18.4 1.8 12 1.8 12Z"/>
