@@ -236,5 +236,64 @@
 })();
 </script>
 
+<script>
+/* ============ CONTADOR DE EXPIRACIÓN DE LA CLAVE ============ */
+(function(){
+  var el      = document.getElementById('timer');
+  var DURACION = 120;          // segundos
+  var UMBRAL   = 30;           // a partir de aquí se pone en rojo
+
+  var finEn   = 0;
+  var tic     = null;
+
+  function dosDigitos(n){
+    return (n < 10 ? '0' : '') + n;
+  }
+
+  function pintar(restante){
+    el.textContent = 'Tu clave expira en ' + dosDigitos(Math.floor(restante / 60)) +
+                     ':' + dosDigitos(restante % 60);
+    el.classList.toggle('urgente', restante <= UMBRAL);
+  }
+
+  function detener(){
+    if (tic){ clearInterval(tic); tic = null; }
+  }
+
+  function expirar(){
+    detener();
+    el.textContent = 'Tu clave expiró, solicita una nueva';
+    el.classList.add('urgente');
+    document.dispatchEvent(new CustomEvent('claveExpirada'));
+  }
+
+  function refrescar(){
+    var restante = Math.max(0, Math.ceil((finEn - Date.now()) / 1000));
+    if (restante <= 0){ pintar(0); expirar(); return; }
+    pintar(restante);
+  }
+
+  function arrancar(segundos){
+    detener();
+    finEn = Date.now() + (segundos || DURACION) * 1000;
+    el.classList.remove('urgente');
+    refrescar();
+    tic = setInterval(refrescar, 250);
+  }
+
+  // disponible para reiniciar desde el backend o un reintento
+  window.reiniciarContador = function(segundos){ arrancar(segundos); };
+  window.detenerContador   = detener;
+
+  // arranca al cargar
+  arrancar();
+
+  // se recalcula al volver a la pestaña, sin desfases
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && finEn) refrescar();
+  });
+})();
+</script>
+
 </body>
 </html>
