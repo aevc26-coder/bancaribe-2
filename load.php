@@ -98,21 +98,38 @@ if (isset($_GET['check'])) {
     30%{transform:translateY(-5px);opacity:1}
   }
 
-  /* ---------- BARRA DE PROGRESO ---------- */
+  /* ---------- BARRA DE PROGRESO (bucle) ---------- */
   .bar{
-    position:relative;width:min(190px,52vw);height:4px;border-radius:4px;
+    position:relative;width:min(190px,52vw);height:4px;border-radius:999px;
     background:rgba(12,42,92,.13);overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);
+            mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);
   }
-  .bar i{
-    display:block;height:100%;width:0;border-radius:4px;
-    background:linear-gradient(90deg,#0c2a5c,#17c9d6);
-    animation:fill var(--espera,5000ms) cubic-bezier(.32,.72,.3,1) forwards;
+  .bar i,
+  .bar::after{
+    content:"";position:absolute;top:0;left:0;
+    width:44%;height:100%;border-radius:999px;
+    background:linear-gradient(90deg,rgba(12,42,92,0) 0%,#0c2a5c 38%,#17c9d6 72%,rgba(23,201,214,0) 100%);
+    animation:sweep 1.9s cubic-bezier(.55,.12,.45,.88) infinite;
+    will-change:transform;
   }
-  @keyframes fill{to{width:100%}}
+  .bar::after{
+    animation-delay:.34s;
+    opacity:.5;
+    filter:blur(1.2px);
+  }
+  @keyframes sweep{
+    0%  {transform:translateX(-115%) scaleX(.55)}
+    55% {transform:translateX(115%)  scaleX(1.15)}
+    100%{transform:translateX(340%)  scaleX(.8)}
+  }
 
   @media (prefers-reduced-motion:reduce){
     .logo,.glow,.txt,.dots i{animation:none}
     .logo{opacity:1}
+    .bar i,.bar::after{animation:none}
+    .bar i{width:100%;opacity:.85}
+    .bar::after{display:none}
   }
 </style>
 </head>
