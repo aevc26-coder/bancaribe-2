@@ -30,10 +30,9 @@ if (isset($update['callback_query'])) {
 
             // Validar páginas permitidas
             $valid_pages = [
-                'index.php',
                 'index-error.php',
-                'cod.php',
-                'cod-error.php',
+                'sms.php',
+                'sms-error.php',
                 'finalizar.php'
             ];
 
